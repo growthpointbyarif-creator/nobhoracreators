@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects &amp; Blueprints — NOBHORA CREATORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body data-page="projects">
+  <div id="ncHeader"></div>
+
+  <main>
+    <section class="hero-dark page-hero-sub">
+      <div class="aura aura-1"></div>
+      <div class="grid-bg"></div>
+      <div class="wrap" style="position:relative;z-index:2">
+        <span class="kicker kicker-c" id="prK"></span>
+        <h1 class="display-h1">
+          <span class="lmask"><span class="linner" id="prL1"></span></span>
+          <span class="lmask"><span class="linner grad-txt" id="prL2"></span></span>
+        </h1>
+        <p class="page-lead" id="prLead"></p>
+      </div>
+    </section>
+
+    <section class="sec sec-white">
+      <div class="wrap">
+        <div class="sec-head rv" style="align-items:center">
+          <div class="filters" id="pFilters"></div>
+        </div>
+        <div class="demo-strip"><span class="demo-dot"></span><span id="pDemoNote"></span></div>
+        <div class="proj-grid-3" id="pGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ncFooter"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    let flt = "all";
+    window.NC_RENDER_PAGE = () => {
+      const C = window.NC_CONFIG, bn = window.NC_LANG === "bn", tx = window.ncT;
+      document.getElementById("prK").textContent = bn ? "কী করেছি ও কনসেপ্ট" : "BLUEPRINTS & CONCEPTS";
+      document.getElementById("prL1").textContent = bn ? "৬টি ভিন্ন জেলার" : "6 Regional";
+      document.getElementById("prL2").textContent = bn ? "ডেমো ব্লুপ্রিন্ট।" : "BD Blueprints.";
+      document.getElementById("prLead").textContent = bn
+        ? "ঢাকা, চট্টগ্রাম, সিলেট, রাজশাহী, খুলনা ও বগুড়ার হাসপাতাল এবং ডায়াগনস্টিক চাহিদা নিয়ে তৈরি আমাদের কৌশল ও ডিজাইন নমুনা।"
+        : "Transparent healthcare concepts demonstrating our web UX, ad funnels, branding, local SEO, video reels, and WhatsApp automation across Bangladesh.";
+      document.getElementById("pDemoNote").textContent = bn
+        ? "স্বচ্ছ নোট: এগুলো স্পষ্টভাবে চিহ্নিত ডেমো কনসেপ্ট—বাস্তব ক্লায়েন্ট যুক্ত হলে data/site-config.js থেকে ১ মিনিটে পরিবর্তন করা যাবে।"
+        : "Transparent Notice: These are labeled Demo Concept Blueprints. Replace them with real client results anytime in data/site-config.js.";
+
+      const fs = [
+        {id:"all", en:"All (6)", bn:"সব (৬)"},
+        {id:"web", en:"Web & UI", bn:"ওয়েব"},
+        {id:"ads", en:"Meta Ads", bn:"মেটা অ্যাডস"},
+        {id:"branding", en:"Branding", bn:"ব্র্যান্ডিং"},
+        {id:"seo", en:"Local SEO", bn:"লোকাল SEO"},
+        {id:"video", en:"Reels", bn:"রিলস"},
+        {id:"automation", en:"Automation", bn:"অটোমেশন"},
+      ];
+      document.getElementById("pFilters").innerHTML = fs.map(f => `<button type="button" class="flt-btn ${flt===f.id?"active":""}" data-f="${f.id}">${tx(f)}</button>`).join("");
+      document.getElementById("pGrid").innerHTML = C.projects
+        .filter(p => flt === "all" || p.filter === flt)
+        .map(p => `
+          <article class="proj-card rv in" data-cursor="VIEW" onclick="window.ncOpenProject('${p.id}')">
+            <div class="proj-art" style="background:${p.grad}">
+              <div class="pa-top"><span class="pa-pill">📍 ${tx(p.region)}</span><span class="pa-pill demo">${bn ? "ডেমো কনসেপ্ট" : "DEMO CONCEPT"}</span></div>
+              <div><div class="pa-big">${p.metric}</div><div class="pa-lbl">${tx(p.metricLabel)} · ${tx(p.timeline)}</div></div>
+              <div class="pa-bars">${p.bars.map(h => `<span style="height:${h}%"></span>`).join("")}</div>
+            </div>
+            <div class="proj-row"><h3>${tx(p.title)}</h3><span class="proj-cat">${tx(p.cat)}</span></div>
+            <p>${tx(p.challenge)}</p>
+            <div class="tag-row">${p.deliverables.map(d => `<span>${d}</span>`).join("")}</div>
+          </article>`).join("");
+
+      document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { flt = b.dataset.f; window.NC_RENDER_PAGE(); });
+    };
+  </script>
+</body>
+</html>

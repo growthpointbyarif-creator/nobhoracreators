@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — NOBHORA CREATORS | Healthcare Growth Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body data-page="blog">
+  <div id="ncHeader"></div>
+
+  <main>
+    <section class="hero-dark page-hero-sub">
+      <div class="aura aura-1"></div>
+      <div class="grid-bg"></div>
+      <div class="wrap" style="position:relative;z-index:2">
+        <span class="kicker kicker-c" id="blK"></span>
+        <h1 class="display-h1">
+          <span class="lmask"><span class="linner" id="blL1"></span></span>
+          <span class="lmask"><span class="linner grad-txt" id="blL2"></span></span>
+        </h1>
+        <p class="page-lead" id="blLead"></p>
+      </div>
+    </section>
+
+    <section class="sec sec-soft">
+      <div class="wrap">
+        <div class="grid-2" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ncFooter"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    window.NC_RENDER_PAGE = () => {
+      const C = window.NC_CONFIG, bn = window.NC_LANG === "bn", tx = window.ncT;
+      document.getElementById("blK").textContent = bn ? "ব্লগ ও গাইড" : "INSIGHTS & GUIDES";
+      document.getElementById("blL1").textContent = bn ? "হেলথকেয়ার মার্কেটিং" : "Practical notes";
+      document.getElementById("blL2").textContent = bn ? "বাস্তব গাইড।" : "for medical growth.";
+      document.getElementById("blLead").textContent = bn
+        ? "বাংলাদেশের হাসপাতাল ও ডায়াগনস্টিক মালিকদের জন্য গুগল ম্যাপস, মেটা অ্যাডস, ওয়েবসাইট ও অটোমেশন নিয়ে বাস্তব পরামর্শ।"
+        : "Actionable strategies on Google Maps SEO, Meta Ads, fast web design, and WhatsApp patient flows written for Bangladesh.";
+
+      document.getElementById("blogGrid").innerHTML = C.blog.map(b => `
+        <article class="blog-card rv" data-cursor="READ" onclick="window.ncOpenBlog('${b.id}')">
+          <div class="b-meta"><span>${tx(b.category)}</span><span>${b.date} · ${b.readTime}</span></div>
+          <h3>${tx(b.title)}</h3>
+          <p>${tx(b.excerpt)}</p>
+          <span class="b-read">${bn ? "সম্পূর্ণ পড়ুন →" : "Read Full Guide →"}</span>
+        </article>`).join("");
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — NOBHORA CREATORS | Start Your Free Digital Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body data-page="contact">
+  <div id="ncHeader"></div>
+
+  <main>
+    <section class="hero-dark page-hero-sub">
+      <div class="aura aura-1"></div>
+      <div class="grid-bg"></div>
+      <div class="wrap" style="position:relative;z-index:2">
+        <span class="kicker kicker-c" id="ctK"></span>
+        <h1 class="display-h1">
+          <span class="lmask"><span class="linner" id="ctL1"></span></span>
+          <span class="lmask"><span class="linner grad-txt" id="ctL2"></span></span>
+        </h1>
+        <p class="page-lead" id="ctLead"></p>
+      </div>
+    </section>
+
+    <section class="sec sec-white">
+      <div class="wrap">
+        <div class="est-grid rv">
+          <form id="estForm">
+            <div class="kicker" id="pickLbl"></div>
+            <div class="est-chips" id="eChips"></div>
+
+            <div class="form-2">
+              <div class="fld"><label for="fn" id="lName"></label><input id="fn" required placeholder="Dr. / Director Name" /></div>
+              <div class="fld"><label for="ff" id="lFac"></label><input id="ff" required placeholder="Hospital / Diagnostic Name" /></div>
+            </div>
+            <div class="form-2">
+              <div class="fld"><label for="fc" id="lCity"></label><input id="fc" required placeholder="Dhaka / Chattogram / Sylhet" /></div>
+              <div class="fld">
+                <label for="ft" id="lTime"></label>
+                <select id="ft">
+                  <option>ASAP (2–3 Weeks)</option>
+                  <option>1–2 Months</option>
+                  <option>Free Digital Audit First</option>
+                </select>
+              </div>
+            </div>
+            <div class="fld" style="margin-bottom:1.8rem">
+              <label for="fm" id="lMsg"></label>
+              <textarea id="fm" rows="3" placeholder="Share your website, Facebook page, or growth goals..."></textarea>
+            </div>
+            <button type="submit" class="btn-blue mag" style="width:100%" id="eBtn"></button>
+          </form>
+
+          <aside class="est-sum">
+            <div class="kicker kicker-c">LIVE BRIEF SUMMARY</div>
+            <div style="display:flex;align-items:baseline;gap:.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--line-d);margin-bottom:1.25rem">
+              <span class="sum-big" id="sCount">01</span>
+              <span id="sLbl" style="color:var(--mut-d);font-size:.9rem"></span>
+            </div>
+            <div class="sum-row"><span>Est. Timeline</span><strong id="sTime">2–3 Weeks</strong></div>
+            <div class="sum-row"><span>Ownership</span><strong>100% Client-Owned</strong></div>
+            <div class="sum-row"><span>WhatsApp</span><strong id="sWa"></strong></div>
+            <div class="sum-row"><span>Email</span><strong style="word-break:break-all" id="sMail"></strong></div>
+            <div class="sum-row" style="border-bottom:none"><span>Office</span><strong id="sAddr"></strong></div>
+            <div id="contactSocials" style="margin-top:1.4rem"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ncFooter"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    const picked = new Set(["web"]);
+    window.NC_RENDER_PAGE = () => {
+      const C = window.NC_CONFIG, bn = window.NC_LANG === "bn", tx = window.ncT;
+      document.getElementById("ctK").textContent = bn ? "যোগাযোগ করুন" : "START A PROJECT";
+      document.getElementById("ctL1").textContent = bn ? "চলুন তৈরি করি" : "Build your";
+      document.getElementById("ctL2").textContent = bn ? "আপনার গ্রোথ সিস্টেম।" : "digital scope.";
+      document.getElementById("ctLead").textContent = bn
+        ? "প্রয়োজনীয় সার্ভিস সিলেক্ট করে সাবমিট করুন—মেসেজটি সরাসরি মোঃ আরিফের হোয়াটসঅ্যাপে খুলে যাবে।"
+        : "Select what you need, estimate your timeline, and send your structured brief directly to Md. Arif on WhatsApp.";
+
+      document.getElementById("pickLbl").textContent = bn ? "১. আপনার যে সার্ভিসগুলো প্রয়োজন" : "1. SELECT SERVICES";
+      document.getElementById("lName").textContent = bn ? "আপনার নাম" : "Your Name";
+      document.getElementById("lFac").textContent = bn ? "হাসপাতাল / ডায়াগনস্টিক নাম" : "Hospital / Diagnostic Name";
+      document.getElementById("lCity").textContent = bn ? "জেলা / এলাকা" : "District / Area";
+      document.getElementById("lTime").textContent = bn ? "কবে শুরু করতে চান" : "Target Launch";
+      document.getElementById("lMsg").textContent = bn ? "আপনার লক্ষ্য (ঐচ্ছিক)" : "Goals / Notes (Optional)";
+      document.getElementById("eBtn").textContent = bn ? "হোয়াটসঅ্যাপে ব্রিফ পাঠান ↗" : "Send Brief via WhatsApp ↗";
+      document.getElementById("sWa").textContent = C.brand.phoneDisplay;
+      document.getElementById("sMail").textContent = C.brand.email;
+      document.getElementById("sAddr").textContent = tx(C.brand.address);
+      document.getElementById("contactSocials").innerHTML = window.ncSocialIcons();
+
+      const renderChips = () => {
+        document.getElementById("eChips").innerHTML = C.services.map(s =>
+          `<button type="button" class="est-chip ${picked.has(s.id)?"on":""}" data-s="${s.id}">${s.num} · ${tx(s.shortTitle)}</button>`
+        ).join("");
+        document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+          const id = b.dataset.s;
+          if (picked.has(id) && picked.size > 1) picked.delete(id); else picked.add(id);
+          renderChips();
+        });
+        document.getElementById("sCount").textContent = String(picked.size).padStart(2, "0");
+        document.getElementById("sLbl").textContent = bn ? "টি সার্ভিস নির্বাচিত" : (picked.size === 1 ? "Service Selected" : "Services Selected");
+        document.getElementById("sTime").textContent = picked.size <= 1 ? "2–3 Weeks" : picked.size <= 3 ? "3–5 Weeks" : "5–8 Weeks";
+      };
+      renderChips();
+
+      document.getElementById("estForm").onsubmit = (e) => {
+        e.preventDefault();
+        const srvNames = C.services.filter(s => picked.has(s.id)).map(s => s.shortTitle.en).join(", ");
+        const msg = [
+          "Assalamu Alaikum Nobhora Creators!",
+          `Name: ${fn.value.trim()}`,
+          `Hospital/Diagnostic: ${ff.value.trim()}`,
+          `City/Area: ${fc.value.trim()}`,
+          `Services: ${srvNames}`,
+          `Launch: ${ft.value}`,
+          fm.value.trim() ? `Notes: ${fm.value.trim()}` : "",
+        ].filter(Boolean).join("\n");
+        window.open(`https://wa.me/${C.brand.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      };
+    };
+  </script>
+</body>
+</html>

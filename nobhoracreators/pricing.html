@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — NOBHORA CREATORS | Transparent Healthcare Packages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body data-page="pricing">
+  <div id="ncHeader"></div>
+
+  <main>
+    <section class="hero-dark page-hero-sub">
+      <div class="aura aura-1"></div>
+      <div class="grid-bg"></div>
+      <div class="wrap" style="position:relative;z-index:2">
+        <span class="kicker kicker-c" id="pgK"></span>
+        <h1 class="display-h1">
+          <span class="lmask"><span class="linner" id="pgL1"></span></span>
+          <span class="lmask"><span class="linner grad-txt" id="pgL2"></span></span>
+        </h1>
+        <p class="page-lead" id="pgLead"></p>
+      </div>
+    </section>
+
+    <section class="sec sec-soft">
+      <div class="wrap">
+        <div class="grid-3" id="priceGrid"></div>
+        <p id="priceNote" style="text-align:center;color:var(--mut-l);font-size:.9rem;margin-top:2.5rem"></p>
+      </div>
+    </section>
+
+    <section class="sec sec-white">
+      <div class="wrap" style="max-width:900px">
+        <div class="sec-head rv" style="justify-content:center;text-align:center">
+          <div><span class="kicker" id="fqK"></span><h2 class="h2" id="fqT"></h2></div>
+        </div>
+        <div id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ncFooter"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    window.NC_RENDER_PAGE = () => {
+      const C = window.NC_CONFIG, bn = window.NC_LANG === "bn", tx = window.ncT;
+      document.getElementById("pgK").textContent = bn ? "স্বচ্ছ প্রাইসিং" : "TRANSPARENT PACKAGES";
+      document.getElementById("pgL1").textContent = bn ? "বাজেট-বান্ধব" : "Simple pricing";
+      document.getElementById("pgL2").textContent = bn ? "স্বচ্ছ প্যাকেজ।" : "built to scale.";
+      document.getElementById("pgLead").textContent = bn
+        ? "কোনো লুকানো খরচ নেই। ক্লিনিক, ডায়াগনস্টিক সেন্টার ও হাসপাতালের প্রয়োজন অনুযায়ী প্যাকেজ নির্বাচন করুন।"
+        : "No hidden fees, no lock-in traps. Ad spend always stays directly in your own Facebook/Google accounts.";
+
+      document.getElementById("priceGrid").innerHTML = C.pricing.map(p => `
+        <article class="price-card rv ${p.featured ? "featured" : ""}" data-cursor="PLAN">
+          <span class="p-badge">${tx(p.badge)}</span>
+          <h2 class="p-name">${tx(p.name)}</h2>
+          <div><div class="p-amt">${tx(p.price)}</div><div class="p-cycle">${tx(p.cycle)}</div></div>
+          <p class="p-desc">${tx(p.desc)}</p>
+          <ul class="p-feats">${p.features[window.NC_LANG].map(f => `<li>${f}</li>`).join("")}</ul>
+          <a href="contact.html" class="${p.featured ? "btn-blue" : "btn-dark"} mag" style="width:100%">${bn ? "এই প্যাকেজ বেছে নিন ↗" : "Get Started ↗"}</a>
+        </article>`).join("");
+
+      document.getElementById("priceNote").textContent = bn
+        ? "সব প্যাকেজেই ডোমেইন, ওয়েবসাইট কোড, অ্যাড অ্যাকাউন্ট ও গুগল প্রোফাইলের ১০০% মালিকানা আপনার।"
+        : "Every plan guarantees 100% client ownership of domain, website code, ad accounts & Google profile.";
+
+      document.getElementById("fqK").textContent = bn ? "প্রশ্নোত্তর" : "FAQ";
+      document.getElementById("fqT").textContent = bn ? "সাধারণ প্রশ্ন" : "Common Questions";
+      document.getElementById("faqList").innerHTML = C.faq.map((f, i) => `
+        <div class="faq-item ${i === 0 ? "open" : ""}">
+          <button type="button" class="faq-q"><span>${tx(f.q)}</span><span class="faq-plus">+</span></button>
+          <div class="faq-a"><div><p>${tx(f.a)}</p></div></div>
+        </div>`).join("");
+      document.querySelectorAll(".faq-q").forEach(b => b.onclick = () => {
+        const it = b.closest(".faq-item"), op = it.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(x => x.classList.remove("open"));
+        if (!op) it.classList.add("open");
+      });
+    };
+  </script>
+</body>
+</html>

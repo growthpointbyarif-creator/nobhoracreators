@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — NOBHORA CREATORS | 6 Core Healthcare Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body data-page="services">
+  <div id="ncHeader"></div>
+
+  <main>
+    <section class="hero-dark page-hero-sub">
+      <div class="aura aura-1"></div>
+      <div class="grid-bg"></div>
+      <div class="wrap" style="position:relative;z-index:2">
+        <span class="kicker kicker-c" id="svK"></span>
+        <h1 class="display-h1">
+          <span class="lmask"><span class="linner" id="svL1"></span></span>
+          <span class="lmask"><span class="linner grad-txt" id="svL2"></span></span>
+        </h1>
+        <p class="page-lead" id="svLead"></p>
+      </div>
+    </section>
+
+    <section class="sec sec-soft">
+      <div class="wrap" id="srvCards"></div>
+    </section>
+
+    <section class="sec sec-dark">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div><span class="kicker kicker-c" id="pK"></span><h2 class="h2" id="pT"></h2></div>
+          <p class="sec-note" id="pN"></p>
+        </div>
+        <div class="stack-list" id="pStack"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ncFooter"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    window.NC_RENDER_PAGE = () => {
+      const C = window.NC_CONFIG, bn = window.NC_LANG === "bn", tx = window.ncT;
+      document.getElementById("svK").textContent = bn ? "আমরা কী করি" : "OUR CAPABILITIES";
+      document.getElementById("svL1").textContent = bn ? "৬টি কোর সার্ভিস" : "6 Core Systems.";
+      document.getElementById("svL2").textContent = bn ? "৩০+ সাব-সার্ভিস।" : "30+ Sub-Services.";
+      document.getElementById("svLead").textContent = bn
+        ? "হাসপাতাল ও ডায়াগনস্টিক সেন্টারের ওয়েবসাইট, বিজ্ঞাপন, গুগল ম্যাপস, ব্র্যান্ডিং, ভিডিও রিলস ও হোয়াটসঅ্যাপ অটোমেশন—সব এক ছাদের নিচে।"
+        : "End-to-end digital systems engineered specifically for Bangladesh’s hospitals, diagnostic labs, and clinics.";
+
+      document.getElementById("srvCards").innerHTML = C.services.map(s => `
+        <article class="srv-full-card rv" id="${s.id}">
+          <div>
+            <span class="ed-num" style="font-size:1rem">${s.num}</span>
+            <h2 style="font-family:var(--f-disp);font-size:clamp(1.6rem,2.6vw,2.3rem);line-height:1.15;margin-bottom:1rem">${tx(s.title)}</h2>
+            <p style="color:var(--mut-l);margin-bottom:1rem">${tx(s.summary)}</p>
+            <div class="for-who-box"><strong>${bn ? "কার জন্য: " : "Best for: "}</strong>${tx(s.forWho)}</div>
+            <div style="margin-top:1.5rem"><a href="contact.html" class="btn-dark mag">${bn ? "এই সার্ভিস নিন ↗" : "Request This Service ↗"}</a></div>
+          </div>
+          <div>
+            <div class="kicker" style="margin-bottom:1rem">${bn ? "কোর সাব-সার্ভিসসমূহ" : "CORE SUB-SERVICES"}</div>
+            <ul class="srv-full-list">${s.subs[window.NC_LANG].map(sub => `<li>${sub}</li>`).join("")}</ul>
+          </div>
+        </article>`).join("");
+
+      document.getElementById("pK").textContent = bn ? "কাজের ধাপ" : "METHODOLOGY";
+      document.getElementById("pT").textContent = bn ? "আমাদের ৪টি ধাপ" : "How We Deliver";
+      document.getElementById("pN").textContent = bn ? "প্রথম আলোচনা থেকে মাসিক অপ্টিমাইজেশন পর্যন্ত স্বচ্ছ প্রক্রিয়া।" : "Scroll down to watch our delivery stack lock in.";
+      document.getElementById("pStack").innerHTML = C.process.map((st, i) => `
+        <div class="stk-card rv" style="--i:${i}"><div class="stk-num">${st.num}</div><div><h3>${tx(st.title)}</h3><p>${tx(st.desc)}</p></div></div>`).join("");
+    };
+  </script>
+</body>
+</html>

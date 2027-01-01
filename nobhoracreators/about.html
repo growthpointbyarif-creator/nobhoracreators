@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — NOBHORA CREATORS | সম্ভাবনার নতুন ভোর</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body data-page="about">
+  <div id="ncHeader"></div>
+
+  <main>
+    <section class="hero-dark page-hero-sub">
+      <div class="aura aura-1"></div>
+      <div class="grid-bg"></div>
+      <div class="wrap" style="position:relative;z-index:2">
+        <span class="kicker kicker-c" id="abK"></span>
+        <h1 class="display-h1">
+          <span class="lmask"><span class="linner" id="abL1"></span></span>
+          <span class="lmask"><span class="linner grad-txt" id="abL2"></span></span>
+        </h1>
+        <p class="page-lead" id="abLead"></p>
+      </div>
+    </section>
+
+    <!-- Founder Spotlight -->
+    <section class="sec sec-white">
+      <div class="wrap">
+        <div class="founder-grid rv">
+          <div class="founder-frame" data-cursor="FOUNDER" id="founderFrame">
+            <div class="founder-ph">MA</div>
+            <div class="founder-loc">Adabor 2, Dhaka · BD</div>
+          </div>
+          <div>
+            <span class="kicker" id="fK"></span>
+            <h2 class="h2" id="fName" style="margin-bottom:.4rem"></h2>
+            <p id="fRole" style="color:var(--blue);font-weight:700;margin-bottom:1.4rem"></p>
+            <p id="fBio" style="font-size:1.08rem;color:var(--mut-l);max-width:600px;margin-bottom:1.6rem"></p>
+            <div class="tag-row" id="fTags" style="margin-bottom:2rem"></div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.1rem">
+              <a href="https://wa.me/8801318504680" target="_blank" rel="noopener" class="btn-dark mag" id="fWa"></a>
+              <div id="founderSocials"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who We Serve -->
+    <section class="sec sec-soft">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div><span class="kicker" id="wsK"></span><h2 class="h2" id="wsT"></h2></div>
+          <p class="sec-note" id="wsN"></p>
+        </div>
+        <div class="grid-4" id="wsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Samne Ki Korbo — Roadmap 2026–2027 -->
+    <section class="sec sec-dark">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div><span class="kicker kicker-c" id="rmK"></span><h2 class="h2" id="rmT"></h2></div>
+          <p class="sec-note" id="rmN"></p>
+        </div>
+        <div class="grid-3" id="rmGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ncFooter"></div>
+
+  <script src="data/site-config.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    window.NC_RENDER_PAGE = () => {
+      const C = window.NC_CONFIG, bn = window.NC_LANG === "bn", tx = window.ncT;
+      document.getElementById("abK").textContent = bn ? "আমাদের সম্পর্কে" : "ABOUT NOBHORA CREATORS";
+      document.getElementById("abL1").textContent = bn ? "হেলথকেয়ারের জন্য" : "A new dawn for";
+      document.getElementById("abL2").textContent = bn ? "সম্ভাবনার নতুন ভোর।" : "healthcare brands.";
+      document.getElementById("abLead").textContent = bn
+        ? "নোবরা ক্রিয়েটরস শুধুমাত্র বাংলাদেশের হাসপাতাল, ডায়াগনস্টিক সেন্টার ও ক্লিনিকের ডিজিটাল গ্রোথ নিয়ে কাজ করে। আমাদের লক্ষ্য সহজ: রোগীদের সঠিক তথ্য ও আধুনিক অভিজ্ঞতা দিয়ে আপনার প্রতিষ্ঠানের প্রতি গভীর আস্থা তৈরি করা।"
+        : "Nobhora Creators exists exclusively to help hospitals, diagnostic centers, and clinics across Bangladesh earn patient trust online and turn searches into organized appointments.";
+      const frame = document.getElementById("founderFrame");
+      if (frame && !frame.querySelector("img")) {
+        frame.insertAdjacentHTML("afterbegin", window.ncImg(C.brand.founderPhoto, C.brand.founderPhotoFallback, "Md. Arif", "this.parentElement.classList.add('missing');"));
+      }
+      document.getElementById("fK").textContent = bn ? "প্রতিষ্ঠাতা" : "FOUNDER & LEAD STRATEGIST";
+      document.getElementById("fName").textContent = tx(C.brand.founder.name);
+      document.getElementById("fRole").textContent = tx(C.brand.founder.role);
+      document.getElementById("fBio").textContent = tx(C.brand.founder.bio);
+      document.getElementById("fTags").innerHTML = C.brand.founder.highlights.map(h => `<span>${tx(h)}</span>`).join("");
+      document.getElementById("fWa").textContent = bn ? "হোয়াটসঅ্যাপে কথা বলুন ↗" : "Message Md. Arif ↗";
+      document.getElementById("founderSocials").innerHTML = window.ncSocialIcons("soc-ic-lg");
+      document.getElementById("wsK").textContent = bn ? "কার জন্য করি" : "WHO WE SERVE";
+      document.getElementById("wsT").textContent = bn ? "আমাদের টার্গেট সেক্টর" : "Healthcare Specialists";
+      document.getElementById("wsN").textContent = bn ? "স্বাস্থ্যসেবার প্রতিটি প্রতিষ্ঠানের জন্য আলাদা ডিজিটাল পরিকল্পনা।" : "Dedicated playbooks tailored to each medical format.";
+      document.getElementById("wsGrid").innerHTML = C.whoWeServe.map(w => `<div class="ed-card rv"><span class="ed-num">${w.num}</span><h3>${tx(w.title)}</h3><p>${tx(w.desc)}</p></div>`).join("");
+      document.getElementById("rmK").textContent = bn ? "সামনে কী করবো" : "WHAT’S NEXT";
+      document.getElementById("rmT").textContent = bn ? "আমাদের ভবিষ্যৎ রোডম্যাপ" : "Roadmap & Vision";
+      document.getElementById("rmN").textContent = bn ? "আজকের ভিত্তি থেকে আগামীর ১০০+ প্রতিষ্ঠানে পৌঁছানোর পরিকল্পনা।" : "Where Nobhora Creators is heading across Bangladesh.";
+      document.getElementById("rmGrid").innerHTML = C.roadmap.map(r => `<div class="road-card rv"><div class="road-phase">${r.phase}</div><h3>${tx(r.title)}</h3><p>${tx(r.desc)}</p></div>`).join("");
+    };
+  </script>
+</body>
+</html>
