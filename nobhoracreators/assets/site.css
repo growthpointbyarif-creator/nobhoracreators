@@ -7,19 +7,19 @@
 
 /* Metric-adjusted fallback fonts to eliminate font-swap CLS */
 @font-face {
-  font-family: "Space Grotesk Fallback";
+  font-family: "Sora Fallback";
   src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
-  size-adjust: 100.5%;
-  ascent-override: 97%;
+  size-adjust: 103.5%;
+  ascent-override: 96%;
   descent-override: 26%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Inter Fallback";
+  font-family: "DM Sans Fallback";
   src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
-  size-adjust: 107%;
-  ascent-override: 90%;
-  descent-override: 22.5%;
+  size-adjust: 102%;
+  ascent-override: 94%;
+  descent-override: 25%;
   line-gap-override: 0%;
 }
 
@@ -38,9 +38,9 @@
   --mut-d: rgba(255, 255, 255, 0.68);
   --mut-l: rgba(2, 2, 30, 0.62);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --f-disp: "Space Grotesk", "Space Grotesk Fallback", "Inter", "Inter Fallback", system-ui, sans-serif;
-  --f-body: "Inter", "Inter Fallback", system-ui, -apple-system, sans-serif;
-  --f-bn: "Hind Siliguri", "Inter", "Inter Fallback", system-ui, sans-serif;
+  --f-disp: "Sora", "Sora Fallback", "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
+  --f-body: "DM Sans", "DM Sans Fallback", system-ui, -apple-system, sans-serif;
+  --f-bn: "Hind Siliguri", "DM Sans", "DM Sans Fallback", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -688,25 +688,50 @@ html[data-lang="bn"] .h2 { font-family: var(--f-bn); letter-spacing: 0; line-hei
 }
 @keyframes spinFast { to { transform: rotate(360deg); } }
 
-.site-ft { background: var(--ink); color: #fff; padding: 3rem 0 1.8rem; overflow: hidden; }
+.site-ft { background: var(--ink); color: #fff; padding: 2.2rem 0 1.6rem; overflow: hidden; }
 .ft-cta-row {
-  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;
-  padding-bottom: 2.4rem; border-bottom: 1px solid var(--line-d);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.45rem 1.8rem;
+  margin-bottom: 0.4rem;
+  border-radius: 20px;
+  border: 1px solid rgba(0, 200, 255, 0.24);
+  background: linear-gradient(110deg, rgba(0, 102, 255, 0.16) 0%, rgba(7, 17, 54, 0.85) 55%, rgba(0, 200, 255, 0.12) 100%);
+  box-shadow: 0 16px 40px -22px rgba(0, 102, 255, 0.45);
 }
-.ft-giant { font-family: var(--f-disp); font-size: clamp(2rem, 3.8vw, 3.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+.ft-giant { font-family: var(--f-disp); font-size: clamp(1.85rem, 3vw, 2.65rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; white-space: nowrap; }
+.ft-cta-mid { border-left: 1px solid rgba(255,255,255,0.14); padding-left: 1.75rem; }
+.ft-cta-desc { font-size: 0.94rem; color: rgba(255,255,255,0.82); margin-bottom: 0.65rem; max-width: 480px; line-height: 1.5; }
+.ft-cta-desc strong { color: var(--mint); font-weight: 700; }
+.ft-cta-badges { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.ft-cta-badges span {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.76rem; font-weight: 600; color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+  padding: 0.26rem 0.72rem; border-radius: 999px;
+}
+.ft-cta-actions { display: flex; align-items: center; gap: 0.9rem; }
+.ft-wa-pill {
+  background: #00A884; color: #FFFFFF; font-size: 0.84rem; font-weight: 700;
+  padding: 0.7rem 1.25rem; border-radius: 999px; white-space: nowrap;
+  transition: background 0.25s ease, transform 0.3s var(--ease);
+}
+.ft-wa-pill:hover { background: #00C896; transform: translateY(-2px); }
 .ft-orbit-btn {
-  position: relative; width: clamp(68px, 7vw, 88px); height: clamp(68px, 7vw, 88px);
+  position: relative; width: 60px; height: 60px;
   border-radius: 50%; background: var(--blue); color: #fff;
-  display: grid; place-items: center; flex-shrink: 0; font-size: 1.65rem;
+  display: grid; place-items: center; flex-shrink: 0; font-size: 1.4rem;
   transition: background 0.3s ease, color 0.3s ease, transform 0.45s var(--ease);
 }
 .ft-orbit-btn::before {
-  content: ""; position: absolute; inset: -8px; border-radius: 50%;
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
   border: 1.5px dashed rgba(0,200,255,0.5); animation: spinFast 14s linear infinite;
 }
 .ft-orbit-btn:hover { background: var(--cyan); color: var(--ink); transform: rotate(45deg) scale(1.06); }
 
-.ft-cols { display: grid; grid-template-columns: 1.4fr 0.7fr 1fr 1fr; gap: 2.5rem; padding: 2.6rem 0; border-bottom: 1px solid var(--line-d); }
+.ft-cols { display: grid; grid-template-columns: 1.4fr 0.7fr 1fr 1fr; gap: 2.5rem; padding: 2.1rem 0; border-bottom: 1px solid var(--line-d); }
 .ft-logo { display: inline-flex; background: #fff; border-radius: 10px; padding: 6px 12px; margin-bottom: 1rem; }
 .ft-logo img { height: 42px; width: auto; aspect-ratio: 124 / 42; object-fit: contain; }
 .ft-slogan { font-family: var(--f-bn); color: var(--cyan); font-weight: 700; margin-bottom: 0.5rem; }
@@ -803,6 +828,8 @@ html[data-lang="bn"] .h2 { font-family: var(--f-bn); letter-spacing: 0; line-hei
   .stats-4, .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-3, .proj-grid-3 { grid-template-columns: repeat(2, 1fr); }
   .ft-cols { grid-template-columns: 1fr 1fr; }
+  .ft-cta-row { grid-template-columns: 1fr; gap: 1.15rem; padding: 1.35rem; }
+  .ft-cta-mid { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 0.9rem; }
   .est-sum { position: static; }
   .srv-inner { grid-template-columns: 1fr; padding-left: 0.5rem; }
 }

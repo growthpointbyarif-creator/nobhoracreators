@@ -112,11 +112,23 @@
         <footer class="site-ft">
           <div class="wrap">
             <div class="ft-cta-row">
-              <div>
-                <span class="kicker kicker-c">${isBn ? "শুরু করতে প্রস্তুত?" : "READY WHEN YOU ARE"}</span>
+              <div class="ft-cta-left">
+                <span class="kicker kicker-c" style="margin-bottom:0.35rem">${isBn ? "শুরু করতে প্রস্তুত?" : "READY WHEN YOU ARE"}</span>
                 <h2 class="ft-giant">${isBn ? "চলুন কথা বলি" : "Let’s talk"}</h2>
               </div>
-              <a href="contact.html" class="ft-orbit-btn mag" data-cursor="GO" aria-label="Start a project">↗</a>
+              <div class="ft-cta-mid">
+                <p class="ft-cta-desc">${isBn
+                  ? "আপনার হাসপাতাল বা ডায়াগনস্টিক সেন্টারের জন্য নিন একটি <strong>ফ্রি ডিজিটাল অডিট</strong> — কোনো খরচ বা শর্ত ছাড়াই।"
+                  : "Get a <strong>free digital audit</strong> for your hospital or diagnostic center — clear insights, zero obligation."}</p>
+                <div class="ft-cta-badges">
+                  <span><i class="pulse-dot"></i> ${isBn ? "১ ঘণ্টার মধ্যে রিপ্লাই" : "Reply in under 1 hr"}</span>
+                  <span>✓ ${isBn ? "১০০% ফ্রি অডিট" : "100% Free Audit"}</span>
+                </div>
+              </div>
+              <div class="ft-cta-actions">
+                <a href="https://wa.me/${C.brand.whatsapp}" target="_blank" rel="noopener" class="ft-wa-pill mag">${isBn ? "হোয়াটসঅ্যাপ" : "WhatsApp"} ↗</a>
+                <a href="contact.html" class="ft-orbit-btn mag" data-cursor="GO" aria-label="Start a project">↗</a>
+              </div>
             </div>
             <div class="ft-cols">
               <div>
