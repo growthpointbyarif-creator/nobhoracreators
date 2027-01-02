@@ -24,21 +24,23 @@
 
   const isLocalFile = window.location.protocol === "file:";
 
-  window.ncImg = (src, localFb, alt, extraOnError = "") => {
+  window.ncImg = (src, localFb, alt, extraOnError = "", attrs = "") => {
     const fbAttr = isLocalFile && localFb ? ` data-fb="${localFb}"` : "";
-    return `<img src="${src}" alt="${alt}"${fbAttr} onerror="if(this.dataset.fb && !this.dataset.t){this.dataset.t=1;this.src=this.dataset.fb;}else{${extraOnError}}" />`;
+    return `<img src="${src}" alt="${alt}" ${attrs}${fbAttr} onerror="if(this.dataset.fb && !this.dataset.t){this.dataset.t=1;this.src=this.dataset.fb;}else{${extraOnError}}" />`;
   };
 
   window.ncSocialIcons = (sizeClass = "") => {
     const s = C.brand.social;
     const ic = C.brand.socialIcons || {};
+    const dim = sizeClass === "soc-ic-lg" ? 44 : 38;
+    const imgAttrs = `width="${dim}" height="${dim}" loading="lazy" decoding="async"`;
     const svgFb = {
       fb: `<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>`,
       in: `<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
       yt: `<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#E62117"/></svg>`,
     };
     const wrap = (href, cls, label, src, fb, fallbackSvg) =>
-      `<a href="${href}" target="_blank" rel="noopener" class="soc-ic ${cls} ${sizeClass}" aria-label="${label}" title="${label}">${window.ncImg(src, fb, label, "this.style.display='none';this.nextElementSibling.style.display='inline-flex';")}<span class="soc-svg-fb" style="display:none">${fallbackSvg}</span></a>`;
+      `<a href="${href}" target="_blank" rel="noopener" class="soc-ic ${cls} ${sizeClass}" aria-label="${label}" title="${label}">${window.ncImg(src, fb, label, "this.style.display='none';this.nextElementSibling.style.display='inline-flex';", imgAttrs)}<span class="soc-svg-fb" style="display:none">${fallbackSvg}</span></a>`;
     return `
       <div class="soc-icons-row">
         ${wrap(s.facebook, "ic-fb", "Facebook", ic.facebook, ic.facebookFb, svgFb.fb)}
@@ -66,7 +68,7 @@
         <header class="site-hd" id="siteHd">
           <div class="wrap hd-row">
             <a href="index.html" class="hd-logo" aria-label="Nobhora Creators Home">
-              ${window.ncImg(C.brand.logo, C.brand.logoFallback, C.brand.name, "this.parentElement.classList.add('missing');")}
+              ${window.ncImg(C.brand.logo, C.brand.logoFallback, C.brand.name, "this.parentElement.classList.add('missing');", 'width="136" height="46" fetchpriority="high" decoding="sync"')}
               <span class="logo-fb"><span class="lf-dot"></span><span class="lf-txt">${C.brand.shortName}</span></span>
             </a>
             <nav class="hd-nav">${navLinks}</nav>
@@ -119,7 +121,7 @@
             <div class="ft-cols">
               <div>
                 <a href="index.html" class="ft-logo">
-                  ${window.ncImg(C.brand.logo, C.brand.logoFallback, C.brand.name, "this.parentElement.classList.add('missing');")}
+                  ${window.ncImg(C.brand.logo, C.brand.logoFallback, C.brand.name, "this.parentElement.classList.add('missing');", 'width="124" height="42" loading="lazy" decoding="async"')}
                   <span class="logo-fb"><span class="lf-dot"></span><span class="lf-txt">${C.brand.shortName}</span></span>
                 </a>
                 <p class="ft-slogan">${C.brand.sloganBn}</p>
@@ -327,13 +329,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    if (!document.querySelector('link[rel="icon"]')) {
-      const fav = document.createElement("link");
-      fav.rel = "icon";
-      fav.type = "image/svg+xml";
-      fav.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23041E42'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%2300C8FF'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2302021E'/%3E%3C/svg%3E";
-      document.head.appendChild(fav);
-    }
     injectChrome();
     if (typeof window.NC_RENDER_PAGE === "function") window.NC_RENDER_PAGE();
     observeMotion();
